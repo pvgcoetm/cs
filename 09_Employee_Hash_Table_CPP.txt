@@ -1,0 +1,127 @@
+// ASSIGNMENT 9: EMPLOYEE HASH TABLE USING LINEAR PROBING (C++)
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+const int SIZE = 31;
+
+struct Employee {
+    int id;
+    string name;
+    bool occupied = false;
+};
+
+class HashTable {
+    Employee table[SIZE];
+
+public:
+    void insert(int id, const string& name) {
+        int index = id % SIZE;
+        int collisions = 0;
+
+        while (table[index].occupied) {
+            if (table[index].id == id) {
+                cout << "Employee ID already exists." << endl;
+                return;
+            }
+            collisions++;
+            index = (index + 1) % SIZE;
+        }
+
+        table[index].id = id;
+        table[index].name = name;
+        table[index].occupied = true;
+        cout << "Employee inserted. Collisions: " << collisions << endl;
+    }
+
+    void search(int id) {
+        int index = id % SIZE;
+        int checked = 0;
+
+        while (checked < SIZE && table[index].occupied) {
+            if (table[index].id == id) {
+                cout << "Found: " << table[index].id
+                     << " - " << table[index].name << endl;
+                return;
+            }
+            index = (index + 1) % SIZE;
+            checked++;
+        }
+        cout << "Employee not found." << endl;
+    }
+
+    void display() {
+        cout << "\nIndex\tEmployee ID\tName\n";
+        for (int i = 0; i < SIZE; i++) {
+            cout << i << "\t";
+            if (table[i].occupied)
+                cout << table[i].id << "\t\t" << table[i].name;
+            else
+                cout << "Empty";
+            cout << endl;
+        }
+    }
+
+    void statistics() {
+        int count = 0, longest = 0, current = 0;
+        for (int i = 0; i < SIZE; i++) {
+            if (table[i].occupied) {
+                count++;
+                current++;
+                if (current > longest) longest = current;
+            } else {
+                current = 0;
+            }
+        }
+        cout << "Load factor: " << static_cast<double>(count) / SIZE << endl;
+        cout << "Longest consecutive cluster: " << longest << endl;
+    }
+};
+
+int main() {
+    HashTable ht;
+    int ids[] = {101, 132, 163, 194, 225, 256, 287, 118, 149, 180,
+                 211, 242, 273, 104, 135, 166, 197, 228, 259, 290, 121};
+    string names[] = {"Amit", "Rahul", "Sneha", "Priya", "Karan", "Neha",
+                      "Akash", "Pooja", "Rohan", "Meera", "Arjun",
+                      "Isha", "Vikas", "Riya", "Anjali", "Om",
+                      "Aarya", "Sahil", "Maya", "Nikhil", "Tara"};
+
+    for (int i = 0; i < 21; i++)
+        ht.insert(ids[i], names[i]);
+
+    int choice, id;
+    string name;
+    do {
+        cout << "\n1. Insert Employee\n2. Search Employee";
+        cout << "\n3. Display Table\n4. Statistics\n5. Exit";
+        cout << "\nEnter choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1:
+                cout << "Enter ID and name: ";
+                cin >> id >> name;
+                ht.insert(id, name);
+                break;
+            case 2:
+                cout << "Enter employee ID: ";
+                cin >> id;
+                ht.search(id);
+                break;
+            case 3:
+                ht.display();
+                break;
+            case 4:
+                ht.statistics();
+                break;
+            case 5:
+                break;
+            default:
+                cout << "Invalid choice." << endl;
+        }
+    } while (choice != 5);
+
+    return 0;
+}

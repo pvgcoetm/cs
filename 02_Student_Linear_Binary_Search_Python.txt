@@ -1,0 +1,58 @@
+# ASSIGNMENT 2: STUDENT DATABASE - LINEAR SEARCH AND BINARY SEARCH (PYTHON)
+
+students = [
+    [101, "Amit", 8.5], [102, "Rahul", 9.0], [103, "Sneha", 8.2],
+    [104, "Priya", 9.0], [105, "Karan", 7.8], [106, "Neha", 8.9],
+    [107, "Akash", 9.0], [108, "Pooja", 8.4], [109, "Rohan", 7.5],
+    [110, "Meera", 9.0], [111, "Arjun", 8.1], [112, "Isha", 9.0],
+    [113, "Vikas", 7.9], [114, "Riya", 8.7], [115, "Anjali", 9.0]
+]
+
+def linear_search(data, target):
+    found = False
+    for student in data:
+        if student[2] == target:
+            print(student[1], "- Roll No:", student[0])
+            found = True
+    if not found:
+        print("No student found")
+
+def binary_search(data, target):
+    data = sorted(data, key=lambda student: student[2])
+    low, high = 0, len(data) - 1
+    found_index = -1
+
+    while low <= high:
+        mid = (low + high) // 2
+        if data[mid][2] == target:
+            found_index = mid
+            break
+        elif data[mid][2] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+
+    if found_index == -1:
+        print("No student found")
+        return
+
+    i = found_index
+    while i >= 0 and data[i][2] == target:
+        i -= 1
+    i += 1
+
+    while i < len(data) and data[i][2] == target:
+        print(data[i][1], "- Roll No:", data[i][0])
+        i += 1
+
+while True:
+    print("\n1. Linear Search\n2. Binary Search\n3. Exit")
+    choice = input("Enter choice: ")
+    if choice == "1":
+        linear_search(students, 9.0)
+    elif choice == "2":
+        binary_search(students, 9.0)
+    elif choice == "3":
+        break
+    else:
+        print("Invalid choice")

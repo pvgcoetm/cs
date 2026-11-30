@@ -1,0 +1,100 @@
+// ASSIGNMENT 10: BANK ACCOUNT NUMBERS USING DIVISION HASH FUNCTION (C++)
+
+#include <iostream>
+using namespace std;
+
+const int SIZE = 10;
+
+class BankHashTable {
+    long long accounts[SIZE];
+    bool occupied[SIZE];
+
+public:
+    BankHashTable() {
+        for (int i = 0; i < SIZE; i++) {
+            accounts[i] = 0;
+            occupied[i] = false;
+        }
+    }
+
+    void insertAccount(long long account) {
+        int index = account % SIZE;
+        int start = index;
+
+        while (occupied[index]) {
+            if (accounts[index] == account) {
+                cout << "Account already exists." << endl;
+                return;
+            }
+            index = (index + 1) % SIZE;
+            if (index == start) {
+                cout << "Hash table is full." << endl;
+                return;
+            }
+        }
+
+        accounts[index] = account;
+        occupied[index] = true;
+        cout << "Account inserted at index " << index << endl;
+    }
+
+    void searchAccount(long long account) {
+        int index = account % SIZE;
+        int start = index;
+
+        while (occupied[index]) {
+            if (accounts[index] == account) {
+                cout << "Account found at index " << index << endl;
+                return;
+            }
+            index = (index + 1) % SIZE;
+            if (index == start) break;
+        }
+        cout << "Account not found." << endl;
+    }
+
+    void display() {
+        cout << "\nIndex\tAccount Number\n";
+        for (int i = 0; i < SIZE; i++) {
+            cout << i << "\t";
+            if (occupied[i]) cout << accounts[i];
+            else cout << "Empty";
+            cout << endl;
+        }
+    }
+};
+
+int main() {
+    BankHashTable bank;
+    int choice;
+    long long account;
+
+    do {
+        cout << "\n1. Insert Account\n2. Search Account";
+        cout << "\n3. Display Hash Table\n4. Exit";
+        cout << "\nEnter choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1:
+                cout << "Enter account number: ";
+                cin >> account;
+                bank.insertAccount(account);
+                break;
+            case 2:
+                cout << "Enter account number: ";
+                cin >> account;
+                bank.searchAccount(account);
+                break;
+            case 3:
+                bank.display();
+                break;
+            case 4:
+                break;
+            default:
+                cout << "Invalid choice." << endl;
+        }
+    } while (choice != 4);
+
+    return 0;
+}

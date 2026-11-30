@@ -1,0 +1,36 @@
+// ASSIGNMENT 8: PALINDROME CHECK USING DEQUE (C++)
+
+#include <iostream>
+#include <deque>
+#include <string>
+#include <cctype>
+using namespace std;
+
+int main() {
+    string word;
+    deque<char> dq;
+
+    cout << "Enter a word: ";
+    cin >> word;
+
+    for (char ch : word) {
+        dq.push_back(tolower(static_cast<unsigned char>(ch)));
+    }
+
+    bool palindrome = true;
+    while (dq.size() > 1) {
+        if (dq.front() != dq.back()) {
+            palindrome = false;
+            break;
+        }
+        dq.pop_front();
+        dq.pop_back();
+    }
+
+    if (palindrome)
+        cout << word << " is a palindrome." << endl;
+    else
+        cout << word << " is not a palindrome." << endl;
+
+    return 0;
+}

@@ -1,0 +1,32 @@
+# ASSIGNMENT 7: BANK TOKEN SYSTEM USING FIFO QUEUE (PYTHON)
+
+from collections import deque
+
+waiting_queue = deque()
+next_token = 1
+
+while True:
+    print("\n1. Add Customer\n2. Serve Customer\n3. Display Queue\n4. Exit")
+    choice = input("Enter choice: ")
+
+    if choice == "1":
+        name = input("Enter customer name: ")
+        waiting_queue.append((next_token, name))
+        print("Token number:", next_token)
+        next_token += 1
+    elif choice == "2":
+        if waiting_queue:
+            token, name = waiting_queue.popleft()
+            print("Serving token", token, "-", name)
+        else:
+            print("Queue is empty")
+    elif choice == "3":
+        if not waiting_queue:
+            print("Queue is empty")
+        else:
+            for token, name in waiting_queue:
+                print("Token", token, "-", name)
+    elif choice == "4":
+        break
+    else:
+        print("Invalid choice")

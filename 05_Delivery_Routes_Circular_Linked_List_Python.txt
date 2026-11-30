@@ -1,0 +1,77 @@
+# ASSIGNMENT 5: DELIVERY ROUTES USING CIRCULAR LINKED LIST (PYTHON)
+
+class Node:
+    def __init__(self, route):
+        self.route = route
+        self.next = None
+
+class CircularRoute:
+    def __init__(self):
+        self.head = None
+
+    def add_route(self, route):
+        new_node = Node(route)
+        if self.head is None:
+            self.head = new_node
+            new_node.next = self.head
+        else:
+            current = self.head
+            while current.next != self.head:
+                current = current.next
+            current.next = new_node
+            new_node.next = self.head
+        print("Route added")
+
+    def remove_route(self, route):
+        if self.head is None:
+            print("No routes")
+            return
+        current = self.head
+        previous = None
+        while True:
+            if current.route.lower() == route.lower():
+                if previous is None:
+                    if current.next == self.head:
+                        self.head = None
+                    else:
+                        last = self.head
+                        while last.next != self.head:
+                            last = last.next
+                        self.head = current.next
+                        last.next = self.head
+                else:
+                    previous.next = current.next
+                print("Route removed")
+                return
+            previous = current
+            current = current.next
+            if current == self.head:
+                break
+        print("Route not found")
+
+    def display(self):
+        if self.head is None:
+            print("No routes")
+            return
+        current = self.head
+        while True:
+            print(current.route, end=" -> ")
+            current = current.next
+            if current == self.head:
+                break
+        print("(back to start)")
+
+routes = CircularRoute()
+while True:
+    print("\n1. Add Route\n2. Remove Route\n3. Display Routes\n4. Exit")
+    choice = input("Enter choice: ")
+    if choice == "1":
+        routes.add_route(input("Enter route: "))
+    elif choice == "2":
+        routes.remove_route(input("Enter route to remove: "))
+    elif choice == "3":
+        routes.display()
+    elif choice == "4":
+        break
+    else:
+        print("Invalid choice")

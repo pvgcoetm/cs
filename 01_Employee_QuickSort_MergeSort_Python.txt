@@ -1,0 +1,55 @@
+# ASSIGNMENT 1: EMPLOYEE DATABASE - QUICK SORT AND MERGE SORT (PYTHON)
+
+employees = [
+    [115, "Amey", 50000], [108, "Amit", 60000], [102, "Rahul", 40000],
+    [110, "Sneha", 45000], [101, "Priya", 30000], [103, "Neha", 38000],
+    [107, "Pooja", 32000], [104, "Rohan", 55000], [112, "Anjali", 42000],
+    [109, "Karan", 48000], [106, "Meera", 52000], [114, "Arjun", 46000],
+    [105, "Isha", 39000], [111, "Vikas", 51000], [113, "Riya", 44000]
+]
+
+def quick_sort(data):
+    if len(data) <= 1:
+        return data
+    pivot = data[0]
+    smaller = [x for x in data[1:] if x[0] <= pivot[0]]
+    greater = [x for x in data[1:] if x[0] > pivot[0]]
+    return quick_sort(smaller) + [pivot] + quick_sort(greater)
+
+def merge_sort(data):
+    if len(data) <= 1:
+        return data
+    mid = len(data) // 2
+    left = merge_sort(data[:mid])
+    right = merge_sort(data[mid:])
+    result = []
+    i = j = 0
+    while i < len(left) and j < len(right):
+        if left[i][1].lower() <= right[j][1].lower():
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+    result.extend(left[i:])
+    result.extend(right[j:])
+    return result
+
+while True:
+    print("\n1. Display Employees\n2. Quick Sort by Employee ID")
+    print("3. Merge Sort by Employee Name\n4. Exit")
+    choice = input("Enter choice: ")
+
+    if choice == "1":
+        for emp in employees:
+            print(emp)
+    elif choice == "2":
+        for emp in quick_sort(employees):
+            print(emp)
+    elif choice == "3":
+        for emp in merge_sort(employees):
+            print(emp)
+    elif choice == "4":
+        break
+    else:
+        print("Invalid choice")

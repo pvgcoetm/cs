@@ -1,0 +1,46 @@
+# ASSIGNMENT 6: MOVIE THEATRE SEAT BOOKING USING 2D ARRAY (PYTHON)
+
+seats = [[0 for _ in range(10)] for _ in range(10)]
+
+def display_seats():
+    print("0 = Available, 1 = Booked")
+    print("    " + " ".join(str(i + 1) for i in range(10)))
+    for i, row in enumerate(seats):
+        print(i + 1, " ", " ".join(str(value) for value in row))
+
+def book_seat(row, col):
+    if seats[row][col] == 0:
+        seats[row][col] = 1
+        print("Seat booked successfully")
+    else:
+        print("Seat is already booked")
+
+def cancel_seat(row, col):
+    if seats[row][col] == 1:
+        seats[row][col] = 0
+        print("Booking cancelled")
+    else:
+        print("Seat is not booked")
+
+while True:
+    print("\n1. Book Seat\n2. Cancel Booking\n3. Check Availability")
+    print("4. Display Seating Layout\n5. Exit")
+    choice = input("Enter choice: ")
+
+    if choice in ("1", "2", "3"):
+        row = int(input("Enter row (1-10): ")) - 1
+        col = int(input("Enter seat (1-10): ")) - 1
+        if not (0 <= row < 10 and 0 <= col < 10):
+            print("Invalid seat number")
+        elif choice == "1":
+            book_seat(row, col)
+        elif choice == "2":
+            cancel_seat(row, col)
+        else:
+            print("Available" if seats[row][col] == 0 else "Booked")
+    elif choice == "4":
+        display_seats()
+    elif choice == "5":
+        break
+    else:
+        print("Invalid choice")
